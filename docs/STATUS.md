@@ -2,19 +2,22 @@
 
 ## Current phase
 
-P0 — Foundations and spike.
+P1 — WHOOP integration.
 
 ## Tasks
 
-| Task                          | State       | Notes                                                                      |
-| ----------------------------- | ----------- | -------------------------------------------------------------------------- |
-| T-001 · Repository foundation | Done        | Repository rules, project docs, toolchain, and CI foundation are in place. |
-| T-002 · Ping MCP server       | In progress | Worker deployed and remotely verified; ChatGPT client checks await Omer.   |
+| Task                                  | State | Notes                                                                                                 |
+| ------------------------------------- | ----- | ----------------------------------------------------------------------------------------------------- |
+| T-001 · Repository foundation         | Done  | Repository rules, project docs, toolchain, and CI foundation are in place.                            |
+| T-002 · Ping MCP server               | Done  | Gate 0 passed on the Mac app; the throwaway Worker was deleted. Web and iPhone checks move to Gate 3. |
+| T-003 · Close Gate 0 and housekeeping | Done  | Gate 0 recorded; spike removed; process checks and runbook phases updated.                            |
+| T-004 · WHOOP auth and token store    | Next  | Phase 1 implementation.                                                                               |
+| T-005 · WHOOP data client             | Next  | Phase 1 implementation.                                                                               |
 
 ## Blockers
 
-- Omer must complete the ChatGPT plugin setup and web/Mac/iPhone checks in `docs/GATE-0-CHECKLIST.md`.
+- Omer should remove the **WHOOP ping test** plugin from ChatGPT; web and iPhone checks are scheduled for Gate 3.
 
 ## Next step
 
-Omer completes the ChatGPT client checks; then remove the throwaway Worker after Gate 0.
+Proceed with T-004, then T-005. Complete web and iPhone client checks at Gate 3.

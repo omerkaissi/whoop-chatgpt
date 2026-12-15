@@ -8,7 +8,8 @@ Read docs/STATUS.md and docs/DECISIONS.md before starting any task.
 ## Workflow
 - Work only on the task file you were given (tasks/T-NNN-*.md). Stay inside its scope.
 - Branch: the name in the task header. One task = one branch = one pull request.
-- Before opening the PR, run: npm run lint && npm run typecheck && npm test. All must pass.
+- Before opening the PR, run: npm run format:check && npm run lint && npm run typecheck && npm test. All must pass.
+- Open PRs as ready for review, not draft, unless the task says otherwise. Status PARTIAL is stated in the PR body, not by draft state.
 - Fill in every section of .github/pull_request_template.md. Evidence means real command output (trimmed), not a description of it.
 - If something in the task is wrong, impossible, or unsafe: stop, do not improvise, and report it under "Deviations" or "Blockers".
 - Update docs/STATUS.md in the same PR to reflect the task's outcome.

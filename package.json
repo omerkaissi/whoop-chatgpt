@@ -3,9 +3,6 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "workspaces": [
-    "spike/ping-mcp"
-  ],
   "engines": {
     "node": ">=26 <27"
   },
@@ -13,7 +10,7 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "typecheck": "tsc --noEmit && npm --workspace @whoop-chatgpt/ping-mcp-spike run typecheck",
+    "typecheck": "tsc --noEmit",
     "test": "vitest run"
   },
   "devDependencies": {
