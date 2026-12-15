@@ -6,15 +6,15 @@ P0 — Foundations and spike.
 
 ## Tasks
 
-| Task                          | State   | Notes                                                                      |
-| ----------------------------- | ------- | -------------------------------------------------------------------------- |
-| T-001 · Repository foundation | Done    | Repository rules, project docs, toolchain, and CI foundation are in place. |
-| T-002 · Ping MCP server       | Pending | Next implementation task.                                                  |
+| Task                          | State       | Notes                                                                      |
+| ----------------------------- | ----------- | -------------------------------------------------------------------------- |
+| T-001 · Repository foundation | Done        | Repository rules, project docs, toolchain, and CI foundation are in place. |
+| T-002 · Ping MCP server       | In progress | Stateless ping Worker is being built; deployment waits for owner sign-in.  |
 
 ## Blockers
 
-- No current blockers. Owner approvals remain required at the gates listed in `APPROVALS.md`.
+- Omer must run `npx wrangler login` from `spike/ping-mcp/` and complete browser sign-in before deployment. Codex must not handle Cloudflare credentials.
 
 ## Next step
 
-Start T-002 after T-001 is reviewed and merged.
+After local tests pass, Omer signs in to Cloudflare; then deploy and verify the Worker and finish Gate 0 checks.
