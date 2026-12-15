@@ -1,3 +1,4 @@
+import { diagnostics } from './whoop/diagnostics.js';
 import { matches } from './crypto.js';
 import { TokenStore } from './token-store.js';
 import { authorize, type Credentials } from './whoop.js';
@@ -46,6 +47,7 @@ async function route(request: Request, env: Env) {
       'GET /whoop/connect',
       'GET /whoop/callback',
       'GET /admin/status',
+      'GET /admin/diagnostics',
       'POST /admin/refresh',
     ].includes(path)
   ) {
@@ -82,6 +84,14 @@ async function route(request: Request, env: Env) {
     return plain(401, 'Unauthorized');
   }
   const store = owner(env);
+  if (path === 'GET /admin/diagnostics') {
+    const range = searchParams.get('range') ?? '30d';
+    if (range !== '30d' && range !== '180d' && range !== 'all')
+      return plain(400, 'Invalid range');
+    const report = await diagnostics(store, range);
+    const failed = Object.values(report).some((block) => 'failed' in block);
+    return Response.json(report, { status: failed ? 502 : 200, headers });
+  }
   if (path === 'POST /admin/refresh' && (await store.forceRefresh()) !== 'ok') {
     return Response.json(await store.status(), { status: 502, headers });
   }

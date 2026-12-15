@@ -1,3 +1,4 @@
+import resources from '../fixtures/whoop/resources.json' with { type: 'json' };
 import { env, exports } from 'cloudflare:workers';
 import { evictDurableObject, reset, runInDurableObject } from 'cloudflare:test';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
@@ -24,6 +25,7 @@ const paths = [
   ['GET', connect],
   ['GET', '/whoop/callback'],
   ['GET', '/admin/status'],
+  ['GET', '/admin/diagnostics'],
   ['POST', '/admin/refresh'],
 ];
 const upstream = vi.fn<typeof fetch>();
@@ -369,3 +371,159 @@ test.each(['token', 'profile'])(
     ]);
   },
 );
+
+function mockResources(
+  cyclePages = 1,
+  profileResponse: unknown = resources.profile,
+) {
+  const { body, cycles, sleep, recovery, workout, cursors } = resources;
+  let pages = 0;
+  upstream.mockClear().mockImplementation(async (input) => {
+    const url = new URL(String(input));
+    switch (url.pathname) {
+      case '/developer/v2/user/profile/basic':
+        return Response.json(profileResponse);
+      case '/developer/v2/user/measurement/body':
+        return Response.json(body);
+      case '/developer/v2/cycle': {
+        if (pages > 0 && url.searchParams.get('nextToken') !== cursors[0])
+          throw new Error('Missing cursor');
+        return Response.json({
+          records: cycles,
+          next_token: ++pages < cyclePages ? cursors[0] : null,
+        });
+      }
+      case '/developer/v2/cycle/' + cycles[0].id:
+        return Response.json(cycles[0]);
+      case '/developer/v2/recovery':
+        return Response.json({ records: [recovery] });
+      case '/developer/v2/activity/sleep':
+        return Response.json({ records: [sleep] });
+      case '/developer/v2/activity/workout':
+        return Response.json({ records: [workout] });
+      default:
+        throw new Error('Unexpected path');
+    }
+  });
+}
+
+test('diagnostics allow only structural fields, never score numbers or identifiers', async () => {
+  await link();
+  mockResources();
+  const response = await request('/admin/diagnostics', { headers });
+  expect(response.status).toBe(200);
+  expect(response.headers.get('cache-control')).toBe('no-store');
+  const singleton = {
+    http_status: 200,
+    records_returned: 1,
+    pages: 1,
+    earliest_start: null,
+    latest_start: null,
+    score_state_counts: { SCORED: 0, PENDING_SCORE: 0, UNSCORABLE: 0 },
+  };
+  const one = (start: string) => ({
+    ...singleton,
+    earliest_start: start,
+    latest_start: start,
+    truncated: false,
+    score_state_counts: { SCORED: 1, PENDING_SCORE: 0, UNSCORABLE: 0 },
+  });
+  expect(await response.json()).toStrictEqual({
+    profile: {
+      ...singleton,
+      fields_present: ['email', 'first_name', 'last_name', 'user_id'],
+    },
+    body: {
+      ...singleton,
+      fields_present: ['height_meter', 'max_heart_rate', 'weight_kilogram'],
+    },
+    cycles: {
+      ...one(resources.cycles[0].start),
+      earliest_start: resources.cycles[2].start,
+      records_returned: 3,
+      detail_http_status: 200,
+      score_state_counts: { SCORED: 1, PENDING_SCORE: 1, UNSCORABLE: 1 },
+      step_count_present: 1,
+      step_count_null: 1,
+      step_count_absent: 1,
+    },
+    recovery: { ...one(resources.sleep.start), unmatched_starts: 0 },
+    sleep: one(resources.sleep.start),
+    workouts: one(resources.workout.start),
+  });
+  const queries = upstream.mock.calls
+    .map(([url]) => new URL(String(url)).searchParams)
+    .filter((query) => query.has('limit'));
+  expect(queries).toHaveLength(4);
+  for (const query of queries) {
+    expect(
+      Date.parse(query.get('end')!) - Date.parse(query.get('start')!),
+    ).toBe(30 * 86400000);
+  }
+});
+
+test('all spans multiple RPC batches and never returns cursors or joins', async () => {
+  await link();
+  mockResources(11);
+  const response = await request('/admin/diagnostics?range=all', { headers });
+  expect(response.status).toBe(200);
+  const result = await response.json<{ cycles: object }>();
+  expect(result.cycles).toMatchObject({
+    pages: 11,
+    records_returned: 33,
+    step_count_present: 11,
+    truncated: false,
+  });
+  expect(JSON.stringify(result)).not.toContain(resources.cursors[0]);
+  expect(
+    upstream.mock.calls.every(
+      ([url]) => !new URL(String(url)).searchParams.has('start'),
+    ),
+  ).toBe(true);
+  expect(upstream).toHaveBeenCalledTimes(17);
+});
+
+test('diagnostics reject bad ranges before fetching and suppress upstream failures', async () => {
+  await link();
+  upstream.mockClear();
+  expect(
+    (await request('/admin/diagnostics?range=invalid', { headers })).status,
+  ).toBe(400);
+  expect(upstream).not.toHaveBeenCalled();
+  upstream.mockImplementation(async () =>
+    Response.json(resources, { status: 500 }),
+  );
+  const response = await request('/admin/diagnostics?range=180d', { headers });
+  expect(response.status).toBe(502);
+  for (const block of Object.values(
+    await response.json<Record<string, unknown>>(),
+  )) {
+    expect(block).toStrictEqual({
+      failed: true,
+      http_status: 500,
+      failed_status: 500,
+    });
+  }
+});
+
+test('invalid upstream records expose only schema keys and status codes', async () => {
+  await link();
+  mockResources(1, resources.body);
+  const response = await request('/admin/diagnostics?range=180d', { headers });
+  expect(response.status).toBe(502);
+  const report = await response.json<{ profile: object }>();
+  expect(report.profile).toStrictEqual({
+    failed: true,
+    http_status: 200,
+    failed_status: 200,
+    invalid_fields: ['user_id', 'email', 'first_name', 'last_name'],
+  });
+  const query = new URL(
+    String(
+      upstream.mock.calls.find(([url]) => String(url).includes('limit='))![0],
+    ),
+  ).searchParams;
+  expect(Date.parse(query.get('end')!) - Date.parse(query.get('start')!)).toBe(
+    180 * 86400000,
+  );
+});

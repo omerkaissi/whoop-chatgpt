@@ -1,0 +1,127 @@
+{
+  "_synthetic": true,
+  "profile": {
+    "user_id": 850001,
+    "email": "synthetic@example.invalid",
+    "first_name": "Example",
+    "last_name": "Person",
+    "unexpected": 850023
+  },
+  "body": {
+    "height_meter": 1.923,
+    "weight_kilogram": 86.22,
+    "max_heart_rate": 188
+  },
+  "cycles": [
+    {
+      "user_id": 850001,
+      "id": 850002,
+      "created_at": "2025-01-03T01:00:00Z",
+      "updated_at": "2025-01-03T01:15:00Z",
+      "timezone_offset": "+00:00",
+      "start": "2025-01-03T01:00:00Z",
+      "score_state": "SCORED",
+      "step_count": 8500,
+      "score": {
+        "strain": 13.75,
+        "kilojoule": 1655,
+        "average_heart_rate": 99,
+        "max_heart_rate": 167,
+        "future_metric": 850099
+      }
+    },
+    {
+      "user_id": 850001,
+      "id": 850003,
+      "created_at": "2025-01-02T01:00:00Z",
+      "updated_at": "2025-01-02T01:15:00Z",
+      "timezone_offset": "+00:00",
+      "start": "2025-01-02T01:00:00Z",
+      "end": "2025-01-03T01:00:00Z",
+      "score_state": "PENDING_SCORE",
+      "step_count": null
+    },
+    {
+      "user_id": 850001,
+      "id": 850004,
+      "created_at": "2025-01-01T01:00:00Z",
+      "updated_at": "2025-01-01T01:15:00Z",
+      "timezone_offset": "+00:00",
+      "start": "2025-01-01T01:00:00Z",
+      "end": "2025-01-02T01:00:00Z",
+      "score_state": "UNSCORABLE"
+    }
+  ],
+  "sleep": {
+    "user_id": 850001,
+    "id": "fe068616-0b11-42fa-b387-6f34eb267daf",
+    "cycle_id": 850002,
+    "created_at": "2025-01-03T02:00:00Z",
+    "updated_at": "2025-01-03T02:15:00Z",
+    "timezone_offset": "+00:00",
+    "start": "2025-01-02T20:00:00Z",
+    "end": "2025-01-03T01:00:00Z",
+    "nap": false,
+    "score_state": "SCORED",
+    "score": {
+      "stage_summary": {
+        "total_in_bed_time_milli": 18000000,
+        "total_awake_time_milli": 300000,
+        "total_no_data_time_milli": 0,
+        "total_light_sleep_time_milli": 9700000,
+        "total_slow_wave_sleep_time_milli": 4000000,
+        "total_rem_sleep_time_milli": 4000000,
+        "sleep_cycle_count": 4,
+        "disturbance_count": 7
+      },
+      "sleep_needed": {
+        "baseline_milli": 26000000,
+        "need_from_sleep_debt_milli": 930000,
+        "need_from_recent_strain_milli": 240000,
+        "need_from_recent_nap_milli": 0
+      },
+      "respiratory_rate": 14.8
+    }
+  },
+  "recovery": {
+    "user_id": 850001,
+    "cycle_id": 850002,
+    "sleep_id": "fe068616-0b11-42fa-b387-6f34eb267daf",
+    "created_at": "2025-01-03T03:00:00Z",
+    "updated_at": "2025-01-03T03:15:00Z",
+    "score_state": "SCORED",
+    "score": {
+      "user_calibrating": false,
+      "recovery_score": 83,
+      "resting_heart_rate": 59,
+      "hrv_rmssd_milli": 56.25
+    }
+  },
+  "workout": {
+    "user_id": 850001,
+    "id": "fc03d8a2-95bf-4b5d-a35c-b21bb582fd72",
+    "created_at": "2025-01-03T04:00:00Z",
+    "updated_at": "2025-01-03T05:15:00Z",
+    "timezone_offset": "+00:00",
+    "start": "2025-01-03T04:00:00Z",
+    "end": "2025-01-03T05:00:00Z",
+    "sport_name": "running",
+    "score_state": "SCORED",
+    "score": {
+      "strain": 12.25,
+      "kilojoule": 1222,
+      "average_heart_rate": 128,
+      "max_heart_rate": 155,
+      "percent_recorded": 99.5,
+      "zone_durations": {
+        "zone_zero_milli": 100000,
+        "zone_one_milli": 200000,
+        "zone_two_milli": 1800000,
+        "zone_three_milli": 1000000,
+        "zone_four_milli": 500000,
+        "zone_five_milli": 0
+      }
+    }
+  },
+  "cursors": ["page+/=2", "page+/=3"]
+}
