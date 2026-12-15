@@ -4,7 +4,7 @@ Every change to this repository starts as a task file here, written by Claude (a
 
 ## How to run a task
 
-1. Open this repository folder in Codex (app or CLI), on an up-to-date `main`.
+1. Start a **new Codex chat** for every task. Open this repository folder in Codex (app or CLI), on an up-to-date `main`.
 2. Select the model and reasoning effort named in the task's header.
 3. Send Codex one line: `Execute tasks/<file>.md and follow AGENTS.md.`
 4. Codex works on the branch named in the task, opens a pull request, and fills in the PR template.
@@ -23,3 +23,6 @@ Every change to this repository starts as a task file here, written by Claude (a
 | --- | --- | --- | --- |
 | [T-001](T-001-repo-foundation.md) | P0 | Repository foundation | GPT-6 Luna (High) |
 | [T-002](T-002-ping-mcp-server.md) | P0 | Throwaway read-only ping MCP server | GPT-6 Luna (High) |
+| [T-003](T-003-gate0-close-and-housekeeping.md) | P0→P1 | Close Gate 0 and housekeeping | GPT-6 Luna (High) |
+| [T-004](T-004-whoop-auth-and-token-store.md) | P1 | WHOOP sign-in and encrypted token store | GPT-6.3 Astra (High) |
+| [T-005](T-005-whoop-data-client.md) | P1 | WHOOP read-only data client, Gate 1 evidence | GPT-6.3 Astra (High) |
