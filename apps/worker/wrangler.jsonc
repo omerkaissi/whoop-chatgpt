@@ -1,0 +1,19 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "whoop-chatgpt",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "durable_objects": {
+    "bindings": [{ "name": "TOKEN_STORE", "class_name": "TokenStore" }],
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["TokenStore"] }],
+  "triggers": { "crons": ["17 4 * * *"] },
+  // Invocation logs can contain OAuth query parameters.
+  "observability": {
+    "enabled": true,
+    "logs": { "enabled": true, "invocation_logs": false },
+    "traces": { "enabled": false },
+  },
+}
