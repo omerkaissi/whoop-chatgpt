@@ -82,7 +82,7 @@ export async function scanBatch(client: WhoopClient, scan: Scan) {
   stats.truncated = page.truncated;
 
   for (const record of page.records) {
-    stats.score_state_counts[record.score_state]++;
+    if (record.score_state) stats.score_state_counts[record.score_state]++;
     if ('sleep_id' in record) {
       // WHOOP orders recoveries by the associated sleep, not by created_at.
       const start = starts?.get(record.sleep_id);
@@ -92,11 +92,12 @@ export async function scanBatch(client: WhoopClient, scan: Scan) {
     }
     includeStart(stats, record.start);
     if ('nap' in record) starts?.set(record.id, record.start);
-    else if (!('sport_name' in record)) {
+    else if (typeof record.id === 'number') {
       stats.detail_http_status ??= (
         await client.getCycle(record.id)
       ).firstStatus;
-      if (record.step_count === undefined) stats.step_count_absent!++;
+      if (!('step_count' in record) || record.step_count === undefined)
+        stats.step_count_absent!++;
       else if (record.step_count === null) stats.step_count_null!++;
       else stats.step_count_present!++;
     }

@@ -1,3 +1,6 @@
+import type { AuthRequest } from '@cloudflare/workers-oauth-provider';
+import type { Collection } from './whoop/models.js';
+import type { ListOptions } from './whoop/client.js';
 import { WhoopClient } from './whoop/client.js';
 import {
   diagnosticFailure,
@@ -10,12 +13,14 @@ import { importKey, open, randomState, seal, type Sealed } from './crypto.js';
 import {
   WhoopResponseError,
   linkGrant,
+  mcpCallback,
   refreshGrant,
   type Credentials,
   type Grant,
 } from './whoop.js';
 
 interface StoredLink {
+  mcpBinding?: string;
   owner_whoop_user_id: number;
   access_token: Sealed;
   refresh_token: Sealed;
@@ -53,6 +58,9 @@ export class TokenStore extends DurableObject<StoreEnv> {
     ctx.storage.sql.exec(`CREATE TABLE IF NOT EXISTS auth (
       id INTEGER PRIMARY KEY CHECK (id = 1),
       state TEXT, state_expires_at INTEGER, link TEXT
+    )`);
+    ctx.storage.sql.exec(`CREATE TABLE IF NOT EXISTS pending_mcp (
+      state TEXT PRIMARY KEY, browser TEXT NOT NULL, expires INTEGER NOT NULL, request TEXT NOT NULL
     )`);
   }
 
@@ -104,21 +112,80 @@ export class TokenStore extends DurableObject<StoreEnv> {
       Date.now(),
     );
     if (!consumed.rowsWritten || !code) return 'forbidden';
-    return this.#serialize(async (): Promise<'linked' | 'forbidden'> => {
+    const result = await this.#saveGrant(code);
+    return typeof result === 'string' ? result : 'linked';
+  }
+
+  async startMcp(request: AuthRequest, browser: string) {
+    const state = randomState();
+    const expires = Date.now() + 600_000;
+    this.ctx.storage.sql.exec(
+      'INSERT INTO pending_mcp VALUES (?, ?, ?, ?)',
+      state,
+      browser,
+      expires,
+      JSON.stringify(request),
+    );
+    if ((await this.ctx.storage.getAlarm()) === null)
+      await this.ctx.storage.setAlarm(expires);
+    return state;
+  }
+
+  async alarm() {
+    const sql = this.ctx.storage.sql;
+    sql.exec('DELETE FROM pending_mcp WHERE expires <= ?', Date.now());
+    const { next } = sql
+      .exec<{ next: number | null }>(
+        'SELECT MIN(expires) AS next FROM pending_mcp',
+      )
+      .one();
+    if (next !== null) await this.ctx.storage.setAlarm(next);
+  }
+
+  async finishMcp(state: string, browser: string, code: string) {
+    const [row] = this.ctx.storage.sql
+      .exec<{ request: string }>(
+        'DELETE FROM pending_mcp WHERE state = ? AND browser = ? AND expires > ? RETURNING request',
+        state,
+        browser,
+        Date.now(),
+      )
+      .toArray();
+    if (!row || !code || !this.#read()) return 'forbidden' as const;
+    const result = await this.#saveGrant(code, mcpCallback);
+    if (typeof result === 'string') return result;
+    return {
+      request: JSON.parse(row.request) as AuthRequest,
+      binding: result.mcpBinding,
+    };
+  }
+
+  #saveGrant(code: string, callback?: string) {
+    return this.#serialize(async () => {
       const key = await importKey(this.env.TOKEN_ENC_KEY);
-      const { owner_whoop_user_id, grant } = await linkGrant(this.env, code);
+      const { owner_whoop_user_id, grant } = await linkGrant(
+        this.env,
+        code,
+        callback,
+      );
       const previous = this.#read();
-      if (previous && previous.owner_whoop_user_id !== owner_whoop_user_id)
-        return 'forbidden';
+      if (
+        (callback && !previous) ||
+        (previous && previous.owner_whoop_user_id !== owner_whoop_user_id)
+      )
+        return 'forbidden' as const;
+      const mcpBinding = previous?.mcpBinding ?? crypto.randomUUID();
       await this.#save({
+        mcpBinding,
         owner_whoop_user_id,
         ...(await encrypted(key, grant)),
         linked_at: new Date().toISOString(),
         last_refresh_at: null,
         last_refresh_status: null,
       });
-      return 'linked';
+      return { mcpBinding };
     }).catch((error: unknown) => {
+      if (callback) return 'failed' as const;
       // Never include the exception text, URL, credentials or response body.
       const response = error instanceof WhoopResponseError ? error : null;
       console.log(
@@ -160,6 +227,38 @@ export class TokenStore extends DurableObject<StoreEnv> {
       this.#refresh = undefined;
     });
     return this.#refresh;
+  }
+
+  hasBinding(binding: string) {
+    return !!binding && this.#read()?.mcpBinding === binding;
+  }
+
+  // Check the link again on every batch, including token lookups after retries.
+  async readMcp(
+    binding: string,
+    resource: Collection | 'body',
+    options: ListOptions,
+  ) {
+    const client = new WhoopClient({
+      getAccessToken: async (force) => {
+        if (!this.hasBinding(binding)) throw new RefreshError();
+        return this.getAccessToken(force);
+      },
+    });
+    try {
+      if (resource === 'body')
+        return { body: (await client.getBodyMeasurement()).data };
+      const page = await client.listAll(resource, {
+        ...options,
+        maxPages: Math.min(10, options.maxPages ?? 10),
+      });
+      return { page };
+    } catch (error) {
+      return {
+        failed:
+          error instanceof RefreshError ? ('link' as const) : ('read' as const),
+      };
+    }
   }
 
   singletonDiagnostics(resource: 'profile' | 'body') {

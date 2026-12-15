@@ -6,13 +6,13 @@ const metadata = {
   user_id: z.int(),
   created_at: timestamp,
   updated_at: timestamp,
-  score_state: z.enum(['SCORED', 'PENDING_SCORE', 'UNSCORABLE']),
+  score_state: z.enum(['SCORED', 'PENDING_SCORE', 'UNSCORABLE']).nullish(),
 };
 const interval = {
   ...metadata,
   start: timestamp,
-  end: timestamp,
-  timezone_offset: z.string(),
+  end: timestamp.nullish(),
+  timezone_offset: z.string().nullish(),
 };
 const activity = {
   ...interval,
@@ -20,10 +20,10 @@ const activity = {
   v1_id: z.int().nullish(),
 };
 const exertion = {
-  strain: z.number(),
-  kilojoule: z.number(),
-  average_heart_rate: z.int(),
-  max_heart_rate: z.int(),
+  strain: z.number().nullish(),
+  kilojoule: z.number().nullish(),
+  average_heart_rate: z.int().nullish(),
+  max_heart_rate: z.int().nullish(),
 };
 
 export const profile = z.object({
@@ -34,15 +34,14 @@ export const profile = z.object({
 });
 
 export const body = z.object({
-  height_meter: z.number(),
-  weight_kilogram: z.number(),
-  max_heart_rate: z.int(),
+  height_meter: z.number().nullish(),
+  weight_kilogram: z.number().nullish(),
+  max_heart_rate: z.int().nullish(),
 });
 
 export const cycle = z.object({
   ...interval,
   id: z.int(),
-  end: timestamp.nullish(),
   step_count: z.int32().nullish(),
   score: z.object(exertion).nullish(),
 });
@@ -53,10 +52,10 @@ export const recovery = z.object({
   sleep_id: z.string(),
   score: z
     .object({
-      user_calibrating: z.boolean(),
-      recovery_score: z.number(),
-      resting_heart_rate: z.number(),
-      hrv_rmssd_milli: z.number(),
+      user_calibrating: z.boolean().nullish(),
+      recovery_score: z.number().nullish(),
+      resting_heart_rate: z.number().nullish(),
+      hrv_rmssd_milli: z.number().nullish(),
       spo2_percentage: z.number().nullish(),
       skin_temp_celsius: z.number().nullish(),
     })
@@ -69,22 +68,26 @@ export const sleep = z.object({
   nap: z.boolean(),
   score: z
     .object({
-      stage_summary: z.object({
-        total_in_bed_time_milli: z.int(),
-        total_awake_time_milli: z.int(),
-        total_no_data_time_milli: z.int(),
-        total_light_sleep_time_milli: z.int(),
-        total_slow_wave_sleep_time_milli: z.int(),
-        total_rem_sleep_time_milli: z.int(),
-        sleep_cycle_count: z.int(),
-        disturbance_count: z.int(),
-      }),
-      sleep_needed: z.object({
-        baseline_milli: z.int(),
-        need_from_sleep_debt_milli: z.int(),
-        need_from_recent_strain_milli: z.int(),
-        need_from_recent_nap_milli: z.int(),
-      }),
+      stage_summary: z
+        .object({
+          total_in_bed_time_milli: z.int().nullish(),
+          total_awake_time_milli: z.int().nullish(),
+          total_no_data_time_milli: z.int().nullish(),
+          total_light_sleep_time_milli: z.int().nullish(),
+          total_slow_wave_sleep_time_milli: z.int().nullish(),
+          total_rem_sleep_time_milli: z.int().nullish(),
+          sleep_cycle_count: z.int().nullish(),
+          disturbance_count: z.int().nullish(),
+        })
+        .nullish(),
+      sleep_needed: z
+        .object({
+          baseline_milli: z.int().nullish(),
+          need_from_sleep_debt_milli: z.int().nullish(),
+          need_from_recent_strain_milli: z.int().nullish(),
+          need_from_recent_nap_milli: z.int().nullish(),
+        })
+        .nullish(),
       respiratory_rate: z.number().nullish(),
       sleep_performance_percentage: z.number().nullish(),
       sleep_consistency_percentage: z.number().nullish(),
@@ -96,22 +99,24 @@ export const sleep = z.object({
 export const workout = z.object({
   ...activity,
   sport_id: z.int().nullish(),
-  sport_name: z.string(),
+  sport_name: z.string().nullish(),
   score: z
     .object({
       ...exertion,
-      percent_recorded: z.number(),
+      percent_recorded: z.number().nullish(),
       distance_meter: z.number().nullish(),
       altitude_gain_meter: z.number().nullish(),
       altitude_change_meter: z.number().nullish(),
-      zone_durations: z.object({
-        zone_zero_milli: z.int(),
-        zone_one_milli: z.int(),
-        zone_two_milli: z.int(),
-        zone_three_milli: z.int(),
-        zone_four_milli: z.int(),
-        zone_five_milli: z.int(),
-      }),
+      zone_durations: z
+        .object({
+          zone_zero_milli: z.int().nullish(),
+          zone_one_milli: z.int().nullish(),
+          zone_two_milli: z.int().nullish(),
+          zone_three_milli: z.int().nullish(),
+          zone_four_milli: z.int().nullish(),
+          zone_five_milli: z.int().nullish(),
+        })
+        .nullish(),
     })
     .nullish(),
 });
