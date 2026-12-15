@@ -12,6 +12,7 @@ if [[ "$actual_node_major" != "$expected_node_major" ]]; then
 fi
 
 npm ci
+npm run format:check
 npm run lint
 npm run typecheck
 npm test
