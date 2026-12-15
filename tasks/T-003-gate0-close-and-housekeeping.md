@@ -25,9 +25,10 @@ Record Gate 0, remove the throwaway ping server, and fix three small process gap
 
 Filled in by Claude before this task is run. If this section still says "pending", stop and report BLOCKED.
 
-- Web (chatgpt.com): pending
-- Mac app: pending
-- iPhone app: pending
+- Mac app: **works**. The `ping` tool answered in an ordinary chat on 2026-12-15 (status ok, server whoop-chatgpt-ping).
+- Web (chatgpt.com): not tested at Gate 0; re-test at Gate 3.
+- iPhone app: not tested at Gate 0; re-test at Gate 3.
+- Gate 0 decision: **passed**. The Mac app is Omer's primary surface, and ChatGPT Pro accepts the custom MCP server.
 
 ## Out of scope
 
