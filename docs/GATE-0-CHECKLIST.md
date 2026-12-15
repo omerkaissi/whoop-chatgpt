@@ -2,9 +2,15 @@
 
 ## Deployed server
 
-Deployment is pending Omer's Cloudflare sign-in. Once deployed, record the public URL here:
+- MCP endpoint: `https://whoop-chatgpt-ping.whoop-chatgpt-ping-mcp-spike.workers.dev/mcp`
+- Worker version ID: `476e3e6f-d8e5-4c89-9e33-35abe8c8a42d`
+- Deployment command: `npx wrangler deploy` (Wrangler 4.173.1)
 
-- MCP endpoint: `https://<worker>.workers.dev/mcp`
+## Technical verification
+
+- MCP Inspector `tools/list`: exactly one tool, `ping`, with `readOnlyHint: true`, `destructiveHint: false`, `openWorldHint: false`, and no input properties.
+- MCP Inspector `tools/call ping`: returned status `ok` and server time.
+- `GET /`: HTTP 404.
 
 ## Owner steps after deployment
 

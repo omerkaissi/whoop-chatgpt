@@ -9,12 +9,12 @@ P0 — Foundations and spike.
 | Task                          | State       | Notes                                                                      |
 | ----------------------------- | ----------- | -------------------------------------------------------------------------- |
 | T-001 · Repository foundation | Done        | Repository rules, project docs, toolchain, and CI foundation are in place. |
-| T-002 · Ping MCP server       | In progress | Stateless ping Worker is being built; deployment waits for owner sign-in.  |
+| T-002 · Ping MCP server       | In progress | Worker deployed and remotely verified; ChatGPT client checks await Omer.  |
 
 ## Blockers
 
-- Omer must run `npx wrangler login` from `spike/ping-mcp/` and complete browser sign-in before deployment. Codex must not handle Cloudflare credentials.
+- Omer must complete the ChatGPT plugin setup and web/Mac/iPhone checks in `docs/GATE-0-CHECKLIST.md`.
 
 ## Next step
 
-After local tests pass, Omer signs in to Cloudflare; then deploy and verify the Worker and finish Gate 0 checks.
+Omer completes the ChatGPT client checks; then remove the throwaway Worker after Gate 0.
