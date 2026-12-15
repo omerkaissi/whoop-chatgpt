@@ -1,3 +1,10 @@
+import { WhoopClient } from './whoop/client.js';
+import {
+  diagnosticFailure,
+  scanBatch,
+  singletonDiagnostics,
+  type Scan,
+} from './whoop/diagnostics.js';
 import { DurableObject } from 'cloudflare:workers';
 import { importKey, open, randomState, seal, type Sealed } from './crypto.js';
 import {
@@ -153,6 +160,16 @@ export class TokenStore extends DurableObject<StoreEnv> {
       this.#refresh = undefined;
     });
     return this.#refresh;
+  }
+
+  singletonDiagnostics(resource: 'profile' | 'body') {
+    return singletonDiagnostics(new WhoopClient(this), resource).catch(
+      diagnosticFailure,
+    );
+  }
+
+  scanBatch(scan: Scan) {
+    return scanBatch(new WhoopClient(this), scan).catch(diagnosticFailure);
   }
 
   // Keep tokens and upstream exceptions inside the object for admin and cron.

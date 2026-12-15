@@ -12,7 +12,7 @@ P1 — WHOOP integration.
 | T-002 · Ping MCP server               | Done  | Gate 0 passed on the Mac app; the throwaway Worker was deleted. Web and iPhone checks move to Gate 3. |
 | T-003 · Close Gate 0 and housekeeping | Done  | Gate 0 recorded; spike removed; process checks and runbook phases updated.                            |
 | T-004 · WHOOP auth and token store    | Done  | Worker deployed. WHOOP linked with all six read scopes and offline access. Two live refreshes passed. |
-| T-005 · WHOOP data client             | Next  | Phase 1 implementation.                                                                               |
+| T-005 · WHOOP data client             | Done  | Gate 1 live checks passed for all six resources and cycle detail. History is recorded in D-007.       |
 
 ## Blockers
 
@@ -20,4 +20,4 @@ P1 — WHOOP integration.
 
 ## Next step
 
-Review and merge T-004 before starting T-005. Complete web and iPhone client checks at Gate 3.
+Review and merge T-005 before Phase 2. Complete web and iPhone client checks at Gate 3.
