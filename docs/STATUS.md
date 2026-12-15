@@ -9,7 +9,7 @@ P0 — Foundations and spike.
 | Task                          | State       | Notes                                                                      |
 | ----------------------------- | ----------- | -------------------------------------------------------------------------- |
 | T-001 · Repository foundation | Done        | Repository rules, project docs, toolchain, and CI foundation are in place. |
-| T-002 · Ping MCP server       | In progress | Worker deployed and remotely verified; ChatGPT client checks await Omer.  |
+| T-002 · Ping MCP server       | In progress | Worker deployed and remotely verified; ChatGPT client checks await Omer.   |
 
 ## Blockers
 
