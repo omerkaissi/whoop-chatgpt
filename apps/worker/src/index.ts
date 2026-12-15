@@ -1,16 +1,12 @@
+import { oauthRoute } from './mcp/oauth.js';
+import { owner, type Env } from './env.js';
 import { diagnostics } from './whoop/diagnostics.js';
 import { matches } from './crypto.js';
 import { TokenStore } from './token-store.js';
-import { authorize, type Credentials } from './whoop.js';
+import { authorize } from './whoop.js';
 
-export { TokenStore };
-
-export interface Env extends Credentials {
-  TOKEN_ENC_KEY: string;
-  SETUP_CODE: string;
-  ADMIN_TOKEN: string;
-  TOKEN_STORE: DurableObjectNamespace<TokenStore>;
-}
+export { TokenStore, type Env };
+export { Authorizer } from './mcp/oauth.js';
 
 function configured(env: Env) {
   return !!(
@@ -22,11 +18,7 @@ function configured(env: Env) {
   );
 }
 
-function owner(env: Env) {
-  return env.TOKEN_STORE.get(env.TOKEN_STORE.idFromName('owner'));
-}
-
-const privacy = `This WHOOP integration is for one person's personal use. WHOOP measurements are read on request and never stored. The link retains the owner identifier, encrypted OAuth tokens and authorization metadata. Revoke access in WHOOP app settings. The owner can also clear the link using the reset instructions in the runbook.`;
+const privacy = `This WHOOP integration is for one person's personal use. After owner approval, ChatGPT can request read-only WHOOP data through five tools. Results are sent to ChatGPT and are subject to its data controls. This Worker never stores measurements. It stores ChatGPT authorization grants and temporary sign-in state. The link retains the owner identifier, encrypted OAuth tokens and authorization metadata. Revoke access in WHOOP app settings. The owner can also clear the link using the reset instructions in the runbook.`;
 
 const headers = {
   'Cache-Control': 'no-store',
@@ -99,9 +91,11 @@ async function route(request: Request, env: Env) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     try {
-      return await route(request, env);
+      return (
+        (await oauthRoute(request, env, ctx)) ?? (await route(request, env))
+      );
     } catch {
       return plain(502, 'Unavailable');
     }

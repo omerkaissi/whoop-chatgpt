@@ -3,6 +3,8 @@
   "name": "whoop-chatgpt",
   "main": "src/index.ts",
   "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["global_fetch_strictly_public", "nodejs_compat"],
+  "kv_namespaces": [{ "binding": "OAUTH_KV" }],
   "workers_dev": true,
   "preview_urls": false,
   "durable_objects": {

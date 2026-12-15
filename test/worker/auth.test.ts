@@ -1,6 +1,11 @@
 import resources from '../fixtures/whoop/resources.json' with { type: 'json' };
 import { env, exports } from 'cloudflare:workers';
-import { evictDurableObject, reset, runInDurableObject } from 'cloudflare:test';
+import {
+  createExecutionContext,
+  evictDurableObject,
+  reset,
+  runInDurableObject,
+} from 'cloudflare:test';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import worker, { type Env } from '../../apps/worker/src/index.js';
 import { importKey, open, seal } from '../../apps/worker/src/crypto.js';
@@ -114,12 +119,14 @@ test('privacy and unknown routes work while every missing secret fails closed', 
     const missing = {
       ...bindings,
       TOKEN_STORE: runtime.TOKEN_STORE,
+      OAUTH_KV: runtime.OAUTH_KV,
       [name]: undefined,
     };
     for (const [method, path] of paths) {
       const response = await worker.fetch(
         new Request(base + path, { method, headers }),
         missing,
+        createExecutionContext(),
       );
       expect(response.status).toBe(503);
     }

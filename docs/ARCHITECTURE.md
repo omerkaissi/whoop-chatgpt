@@ -3,7 +3,7 @@
 ## Components
 
 - **ChatGPT** — client that presents Omer's question and calls the remote MCP server.
-- **Cloudflare Worker** — handles WHOOP authorization and admin diagnostics. The OAuth 2.1 authorization server and MCP server are planned for Phase 2.
+- **Cloudflare Worker** — hosts WHOOP authorization, admin diagnostics, OAuth discovery, consent, token exchange and the MCP resource.
 - **Durable Object** — stores encrypted OAuth tokens, serializes refreshes and runs the read-only WHOOP client on demand.
 - **WHOOP API v2** — source of data, accessed with read scopes.
 - **Build plane** — the repository holds source and decisions; Codex implements task-scoped changes; GitHub Actions checks pull requests and pushes to `main`.
@@ -22,7 +22,25 @@
 - [Recoveries](https://developer.whoop.com/api/#operation/getRecoveryCollection) have no start field. Match each recovery to its sleep by ID in memory and count unmatched starts separately. A missing match contributes no timestamp.
 - `truncated` indicates that a limit prevented a complete read. A failed read returns HTTP 502 with structural error information. The Worker discards cursors, join keys and all records at request completion. It never logs or persists measurements.
 
-## Planned request flow for one question
+## MCP
+
+[Decision D-008](DECISIONS.md#d-008--owner-only-mcp-access) describes the two OAuth flows. The Worker serves protected-resource metadata at both `/.well-known/oauth-protected-resource` and `/.well-known/oauth-protected-resource/mcp`. A 401 challenge advertises the latter. Authorization metadata lives at `/.well-known/oauth-authorization-server`. The public token and revocation endpoint is `/oauth/token`.
+
+The OAuth resource server checks bearer tokens through the named `Authorizer` entrypoint on each request. The handler requires `whoop:read` and builds a fresh MCP server with `createMcpHandler` over Streamable HTTP. All five tools declare read-only, non-destructive, idempotent access to a bounded account.
+
+| Tool                    | Result                                                                                                                                                      |
+| ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `get_daily_summary`     | One row per cycle, joined by cycle ID to recovery and non-nap sleep. Prefer the recovery's sleep ID when multiple main sleeps match. Count naps separately. |
+| `list_workouts`         | Workouts and heart rate zone durations, with an optional case-insensitive sport name filter.                                                                |
+| `list_sleeps`           | Sleep stages, scores and signed sleep need components. Set `include_naps` to include naps.                                                                  |
+| `get_body_measurements` | Current snapshot with a null range.                                                                                                                         |
+| `get_data_coverage`     | Counts and start-date bounds over 30 UTC dates including today. Recovery bounds use matched sleeps. Profile and body have no history and return nulls.      |
+
+Date ranges cover inclusive UTC start dates up to 400 days. WHOOP receives an exclusive upper bound. For cycle joins only, fetch sleep and recovery from one additional day on each side so overnight sleep and subsequent naps can match across midnight. The cycle selection stays within the requested dates. Keep original offsets and score states. Convert milliseconds to minutes without rounding. Sum the four [signed sleep need components](https://developer.whoop.com/docs/developing/user-data/sleep/) only when all are present. Missing metrics remain null.
+
+The Durable Object reads up to ten pages per RPC. The Worker preserves the original caps across batches and flags partial results as truncated. Only validated records and internal pagination state cross this boundary. Tool results contain a short summary and structured records, never identity fields, cursors or upstream errors. The only tool log fields are event, tool name, success, elapsed milliseconds and record count. Responses use `Cache-Control: no-store`.
+
+## Request flow for one question
 
 1. Omer asks a question in ChatGPT.
 2. ChatGPT calls the Worker MCP endpoint with the requested tool and parameters.

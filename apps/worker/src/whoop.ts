@@ -1,6 +1,8 @@
 const origin = 'https://api.prod.whoop.com';
-const redirectUri =
-  'https://whoop-chatgpt.whoop-chatgpt-ping-mcp-spike.workers.dev/whoop/callback';
+export const issuer =
+  'https://whoop-chatgpt.whoop-chatgpt-ping-mcp-spike.workers.dev';
+export const mcpCallback = issuer + '/oauth/whoop-callback';
+const setupCallback = issuer + '/whoop/callback';
 const scopes = [
   'offline',
   'read:profile',
@@ -16,7 +18,11 @@ export interface Credentials {
   WHOOP_CLIENT_SECRET: string;
 }
 
-export function authorize(clientId: string, state: string) {
+export function authorize(
+  clientId: string,
+  state: string,
+  redirectUri = setupCallback,
+) {
   const url = new URL('/oauth/oauth2/auth', origin);
   url.search = new URLSearchParams({
     response_type: 'code',
@@ -89,7 +95,11 @@ async function exchange(
   };
 }
 
-export async function linkGrant(env: Credentials, code: string) {
+export async function linkGrant(
+  env: Credentials,
+  code: string,
+  redirectUri = setupCallback,
+) {
   const grant = await exchange(
     env,
     { grant_type: 'authorization_code', code, redirect_uri: redirectUri },
