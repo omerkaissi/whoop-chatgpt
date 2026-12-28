@@ -8,6 +8,6 @@
     "allowImportingTsExtensions": true,
     "types": ["node", "vitest/globals"]
   },
-  "include": ["src/**/*.ts", "scripts/**/*.ts", "test/**/*.ts"],
+  "include": ["scripts/**/*.ts", "test/**/*.ts"],
   "exclude": ["test/worker/**"]
 }
