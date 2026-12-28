@@ -69,6 +69,18 @@ ChatGPT  →  Cloudflare Worker (MCP server)  →  WHOOP API v2
 - WHOOP's API doesn't include Journal, Stress Monitor, VO2 max, Healthspan or second-by-second heart rate, so ChatGPT can't see those.
 - This is built for one person. It isn't a public app.
 
+## Terms
+
+**MCP** (Model Context Protocol) gives ChatGPT a standard way to find and use the connector's tools.
+
+**OAuth** lets me grant read-only access without giving the connector my WHOOP password.
+
+A **Cloudflare Worker** runs the connector on Cloudflare's servers, even when my computer is off.
+
+A **Durable Object** stores my encrypted WHOOP tokens and refreshes them when needed.
+
+A **token** is a code the connector sends to WHOOP to show it has permission to read my data.
+
 ## Project docs
 
 - [Status](docs/STATUS.md): where things stand
@@ -76,3 +88,7 @@ ChatGPT  →  Cloudflare Worker (MCP server)  →  WHOOP API v2
 - [Decisions](docs/DECISIONS.md) and [Approvals](docs/APPROVALS.md): what was chosen and signed off
 - [Setup](docs/SETUP.md) and [Runbook](docs/RUNBOOK.md): getting a machine ready and keeping it running
 - [AGENTS.md](AGENTS.md): rules for anyone (human or AI) working on the code
+
+## How this was built
+
+<!-- Omer writes this in his own words before merging -->
