@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-27 Local setup and project status
+
+[Setup](docs/SETUP.md) starts with the sample demo, and the [runbook](docs/RUNBOOK.md) uses placeholders for deployment details. The [status page](docs/STATUS.md) separates completed server work from the open ChatGPT checks and links to the archived task briefs.
+
 ## 2026-12-27 How the connector answers a question
 
 The [architecture guide](docs/ARCHITECTURE.md) follows one question about overnight sleep and explains why I sign in twice. The requirements and storage decision now describe what the connector saves, the 30-day coverage window and the 400-day limit per date search.

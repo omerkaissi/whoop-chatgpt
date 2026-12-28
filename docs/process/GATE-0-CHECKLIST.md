@@ -1,9 +1,11 @@
 # Gate 0 checklist
 
+This checklist records the temporary ping test. That server has been removed. See [project status](../STATUS.md) for the current connector.
+
 ## Deployed server
 
-- MCP endpoint: `https://whoop-chatgpt-ping.whoop-chatgpt-ping-mcp-spike.workers.dev/mcp`
-- Worker version ID: `476e3e6f-d8e5-4c89-9e33-35abe8c8a42d`
+- MCP endpoint: `https://<ping-worker-host>/mcp`
+- Worker version ID: `<ping-worker-version>`
 - Deployment command: `npx wrangler deploy` (Wrangler 4.173.1)
 
 ## Technical verification
@@ -14,7 +16,7 @@
 
 ## Gate 0 results — 2026-12-15
 
-- Mac app: **works**. The `ping` tool answered in an ordinary chat (status `ok`, server `whoop-chatgpt-ping`).
+- Mac app: **works**. The `ping` tool answered in an ordinary chat (status `ok`, server `<ping-worker-name>`).
 - Web (`chatgpt.com`): not tested at Gate 0; retest at Gate 3.
 - iPhone app: not tested at Gate 0; retest at Gate 3.
 - Decision: **passed**, approved by Omer. The Mac app is Omer's primary surface, and ChatGPT Pro accepts the custom MCP server.
