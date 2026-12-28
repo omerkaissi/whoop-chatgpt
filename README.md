@@ -19,6 +19,19 @@ This example uses the numbers above. It isn't a real chat.
 >
 > Your January 3 recovery was 83%. You spent five hours in bed the night before. The previous day's recovery is missing, so I can't say whether it improved.
 
+## Try it on your computer
+
+With Node.js 26 installed, open a terminal in the project folder and run these commands.
+
+```sh
+npm ci
+npm run demo
+```
+
+The demo reads the sample file on your computer and prints the two rows above. You don't need a WHOOP account.
+
+Run `npm test` for the full test suite.
+
 ## Why I built this
 
 I'm training for marathons and Ironman races. That means long weeks of swimming, cycling and running with fatigue stacking up across all three, and the hard part usually isn't doing the sessions. It's knowing when to push and when to back off. A good coach helps with that, but a coach only knows what you remember to tell them.
