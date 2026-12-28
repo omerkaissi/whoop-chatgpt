@@ -1,10 +1,12 @@
-# Approval gates
+# Verification record
 
-| Gate   | Date       | Evidence                                                                                                                          | Approved by |
-| ------ | ---------- | --------------------------------------------------------------------------------------------------------------------------------- | ----------- |
-| Gate 0 | 2026-12-15 | Mac app `ping` answered with status `ok` for `whoop-chatgpt-ping`; web and iPhone not tested at Gate 0 (retest at Gate 3); passed | Omer        |
-| Gate 1 | Pending    | Pending                                                                                                                           | Pending     |
-| Gate 2 | Pending    | Pending                                                                                                                           | Pending     |
-| Gate 3 | Pending    | Pending                                                                                                                           | Pending     |
-| Gate 4 | Pending    | Pending                                                                                                                           | Pending     |
-| Gate 5 | Pending    | Pending                                                                                                                           | Pending     |
+The WHOOP link, data client and MCP server passed their checks. The earlier Mac test called only `ping` on a temporary server. The [next checks](STATUS.md#next-checks) cover the full connector in ChatGPT.
+
+| Check                               | Result | Date (UTC) | Evidence                                                                                                                                                                                                              |
+| ----------------------------------- | ------ | ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Gate 0 · Temporary server           | Passed | 2026-12-15 | Omer confirmed that the Mac app received `ok` from `ping`. Web and iPhone were untested. The [test server was removed](https://github.com/omerkaissi/whoop-chatgpt/pull/6).                                           |
+| Gate 1 · WHOOP link and data client | Passed | 2026-12-15 | [Account linking and two refreshes](https://github.com/omerkaissi/whoop-chatgpt/pull/7) succeeded. [Live reads](https://github.com/omerkaissi/whoop-chatgpt/pull/8) succeeded for six resources and one cycle lookup. |
+| Gate 2 · MCP server                 | Passed | 2026-12-15 | [Server checks](https://github.com/omerkaissi/whoop-chatgpt/pull/10) covered discovery, HTTP 401, consent, link status and refresh. All five tools passed local protocol tests.                                       |
+| Gate 3 · ChatGPT clients            | Open   | Pending    | Test sign-in and a tool call on Mac, web and iPhone.                                                                                                                                                                  |
+| Gate 4                              | Open   | Pending    | Pending                                                                                                                                                                                                               |
+| Gate 5                              | Open   | Pending    | Pending                                                                                                                                                                                                               |

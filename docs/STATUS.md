@@ -1,24 +1,19 @@
 # Project status
 
-## Current phase
+The WHOOP link, read-only data client and Model Context Protocol (MCP) server are complete. All five tools passed local tests, including the [overnight sleep example](../README.md#one-night-two-dates). The next step is to try the connector in ChatGPT.
 
-P2 — Owner-only MCP server and read-only tools.
+| Task                      | State | Result                                                                                                                                                    |
+| ------------------------- | ----- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| T-001 · Repository setup  | Done  | The project has automated checks for formatting, lint, types, tests and secrets.                                                                          |
+| T-002 · Temporary server  | Done  | The ChatGPT Mac app called `ping` on a test server.                                                                                                       |
+| T-003 · Test cleanup      | Done  | The test result was recorded and the temporary server was removed.                                                                                        |
+| T-004 · WHOOP link        | Done  | WHOOP granted six read permissions and offline access. Two consecutive token refreshes succeeded.                                                         |
+| T-005 · WHOOP data client | Done  | All six resources and a single cycle lookup returned HTTP 200. [D-007](DECISIONS.md#d-007--whoop-v2-read-paths-and-observed-history) records the results. |
+| T-006 · MCP server        | Done  | Discovery, the authorization challenge, consent, link status and token refresh passed. The five tools were tested locally with sample data.               |
+| T-007 · ChatGPT clients   | Open  | Check the connector in the Mac app, on the web and in the iPhone app.                                                                                     |
 
-## Tasks
+## Next checks
 
-| Task                                  | State | Notes                                                                                                                                                                                                  |
-| ------------------------------------- | ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| T-001 · Repository foundation         | Done  | Repository rules, project docs, toolchain, and CI foundation are in place.                                                                                                                             |
-| T-002 · Ping MCP server               | Done  | Gate 0 passed on the Mac app; the throwaway Worker was deleted. Web and iPhone checks move to Gate 3.                                                                                                  |
-| T-003 · Close Gate 0 and housekeeping | Done  | Gate 0 recorded; spike removed; process checks and runbook phases updated.                                                                                                                             |
-| T-004 · WHOOP auth and token store    | Done  | Worker deployed. WHOOP linked with all six read scopes and offline access. Two live refreshes passed.                                                                                                  |
-| T-005 · WHOOP data client             | Done  | Gate 1 live checks passed for all six resources and cycle detail. History is recorded in D-007.                                                                                                        |
-| T-006 · MCP server, OAuth and tools   | Done  | Gate 2 passed. Deployed version `7a172d16-fd2f-4c99-ab76-c521900ea18d`. Discovery, 401 challenge, consent page, linked status and forced refresh verified. All five tools passed local protocol tests. |
+Remove the old `WHOOP ping test` plugin if it's still listed. Connect the WHOOP server in ChatGPT. On each client, check that sign-in works and ask a question that uses a read-only tool.
 
-## Blockers
-
-- Omer should remove the **WHOOP ping test** plugin from ChatGPT; web and iPhone checks are scheduled for Gate 3.
-
-## Next step
-
-Review and merge T-006. Connect the MCP server in ChatGPT and check client support at Gate 3 (T-007).
+See the [verification record](APPROVALS.md) for the evidence behind each result.
