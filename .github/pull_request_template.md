@@ -1,24 +1,11 @@
-## Task
-T-NNN · link to the task file
+## What changed
 
-## Status
-DONE | PARTIAL | BLOCKED
+<!-- Describe the change in two to four plain sentences. Keep the whole description under 150 words. -->
 
-## Changes
-One line per file or group of files: what and why.
+## Why
 
-## Evidence
-Commands run, with exit codes and trimmed output. Test summary (passed / failed / skipped). Deploy URL and version ID if anything was deployed.
+<!-- Explain the problem and why the change helps in one or two sentences. -->
 
-## Acceptance criteria
-Each criterion from the task file: PASS or FAIL, followed by the evidence line that proves it.
+## How to check it
 
-## Deviations
-Anything done differently from the task file, and why. "None" if none.
-
-## Blockers / needs owner
-Accounts, approvals or secrets Omer must provide. Never paste secret values. "None" if none.
-
-## Health-data check
-- [ ] No real WHOOP measurements appear in code, tests, fixtures, logs or this PR.
-- [ ] No secrets or tokens appear in code, logs or this PR.
+<!-- Give the commands to run and the expected results. Leave out secrets and real WHOOP measurements. -->
