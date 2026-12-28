@@ -10,7 +10,7 @@
 
 ## Goal
 
-Add a remote MCP endpoint to the existing `whoop-chatgpt` Worker. ChatGPT connects to it with OAuth, and only Omer can authorize it. Omer proves who he is by signing in to WHOOP, and the WHOOP user ID must match the stored owner. The endpoint exposes read-only tools that return Omer's WHOOP data on request and never store it. Connecting it in ChatGPT is Phase 3 (T-007). This task ends with the server deployed and verified by protocol checks.
+Add a remote MCP endpoint to the existing `<worker-name>` Worker. ChatGPT connects to it with OAuth, and only Omer can authorize it. Omer proves who he is by signing in to WHOOP, and the WHOOP user ID must match the stored owner. The endpoint exposes read-only tools that return Omer's WHOOP data on request and never store it. Connecting it in ChatGPT is Phase 3 (T-007). This task ends with the server deployed and verified by protocol checks.
 
 ## Background (verify each item against the live docs, cite them in the PR, and stop on any conflict)
 
@@ -32,7 +32,7 @@ Add a remote MCP endpoint to the existing `whoop-chatgpt` Worker. ChatGPT connec
 
 ## Design requirements
 
-1. **URLs.** The MCP resource is `https://whoop-chatgpt.whoop-chatgpt-ping-mcp-spike.workers.dev/mcp`, and the issuer is the Worker origin. Existing routes (`/privacy`, `/whoop/*`, `/admin/*`) keep working unchanged.
+1. **URLs.** The MCP resource is `https://<worker-host>/mcp`, and the issuer is the Worker origin. Existing routes (`/privacy`, `/whoop/*`, `/admin/*`) keep working unchanged.
 2. **Clients.**
    - Enable CIMD, and accept only `client_id` URLs under `https://chatgpt.com/oauth/`. Accept only the two ChatGPT redirect URI forms above.
    - Leave Dynamic Client Registration **off**. If ChatGPT cannot connect without it, that becomes a Phase 3 deviation, not a change here.
@@ -73,7 +73,7 @@ Add a remote MCP endpoint to the existing `whoop-chatgpt` Worker. ChatGPT connec
 ## OWNER steps (Omer, before Codex deploys)
 
 1. In the WHOOP Developer Dashboard, open the app and add a **second** Redirect URL, keeping the first one:
-   `https://whoop-chatgpt.whoop-chatgpt-ping-mcp-spike.workers.dev/oauth/whoop-callback`
+   `https://<worker-host>/oauth/whoop-callback`
    Save.
 2. Nothing else. No new secrets are needed unless the 1.x docs require a signing key. In that case Codex gives the exact `npx wrangler secret put` command and the command that generates the value locally. Omer runs both, and no value appears in chat or the PR.
 

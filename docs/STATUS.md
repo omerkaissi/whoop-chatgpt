@@ -16,4 +16,4 @@ The WHOOP link, read-only data client and Model Context Protocol (MCP) server ar
 
 Remove the old `WHOOP ping test` plugin if it's still listed. Connect the WHOOP server in ChatGPT. On each client, check that sign-in works and ask a question that uses a read-only tool.
 
-See the [verification record](APPROVALS.md) for the evidence behind each result.
+See the [task briefs](process/tasks/README.md) for the original scope and the [verification record](APPROVALS.md) for the results.

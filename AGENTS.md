@@ -1,8 +1,9 @@
 # AGENTS.md: standing rules for Codex
 
 ## Project
-Personal, read-only integration: WHOOP API v2 -> Cloudflare Worker (remote MCP server) -> ChatGPT.
-Owner: Omer. Architect/reviewer: Claude. Implementer: Codex.
+A Cloudflare Worker connects ChatGPT to WHOOP API v2 through five read-only MCP tools.
+The [task briefs](docs/process/tasks/README.md) in `docs/process/tasks/` describe the account link, data client and server.
+
 Read docs/STATUS.md and docs/DECISIONS.md before starting any task.
 
 ## Workflow

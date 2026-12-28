@@ -14,8 +14,8 @@ Record Gate 0, remove the throwaway ping server, and fix three small process gap
 
 ## Scope
 
-1. **Record Gate 0** in `docs/APPROVALS.md` (Gate 0 row) and `docs/GATE-0-CHECKLIST.md`, with the results Claude added to this task file's "Gate 0 results" section below. Date 2026-12-15, approved by Omer.
-2. **Remove the spike.** Run `npx wrangler delete --name whoop-chatgpt-ping` (Omer's existing Wrangler login is fine), delete the `spike/ping-mcp/` folder, and remove it from the root npm workspaces, scripts and lockfile. Record the deletion output in the PR. Add a line to `docs/GATE-0-CHECKLIST.md` telling Omer to remove the "WHOOP ping test" plugin in ChatGPT (OWNER step).
+1. **Record Gate 0** in `docs/APPROVALS.md` (Gate 0 row) and `docs/process/GATE-0-CHECKLIST.md`, with the results Claude added to this task file's "Gate 0 results" section below. Date 2026-12-15, approved by Omer.
+2. **Remove the spike.** Run `npx wrangler delete --name "<ping-worker-name>"` (Omer's existing Wrangler login is fine), delete the `spike/ping-mcp/` folder, and remove it from the root npm workspaces, scripts and lockfile. Record the deletion output in the PR. Add a line to `docs/process/GATE-0-CHECKLIST.md` telling Omer to remove the "WHOOP ping test" plugin in ChatGPT (OWNER step).
 3. **AGENTS.md:** change the pre-PR check line to `npm run format:check && npm run lint && npm run typecheck && npm test`. Add this rule under Workflow: "Open PRs as ready for review, not draft, unless the task says otherwise. Status PARTIAL is stated in the PR body, not by draft state."
 4. **scripts/bootstrap.sh:** add `npm run format:check` before lint.
 5. **docs/RUNBOOK.md:** set the phase per heading: Deploy → Phase 1, Rotate secrets → Phase 1, Re-authorize WHOOP → Phase 1, Kill switch → Phase 4, Restore from a new computer → Phase 5.
@@ -25,7 +25,7 @@ Record Gate 0, remove the throwaway ping server, and fix three small process gap
 
 Filled in by Claude before this task is run. If this section still says "pending", stop and report BLOCKED.
 
-- Mac app: **works**. The `ping` tool answered in an ordinary chat on 2026-12-15 (status ok, server whoop-chatgpt-ping).
+- Mac app: **works**. The `ping` tool answered in an ordinary chat on 2026-12-15 (status ok, server <ping-worker-name>).
 - Web (chatgpt.com): not tested at Gate 0; re-test at Gate 3.
 - iPhone app: not tested at Gate 0; re-test at Gate 3.
 - Gate 0 decision: **passed**. The Mac app is Omer's primary surface, and ChatGPT Pro accepts the custom MCP server.

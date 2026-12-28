@@ -31,7 +31,7 @@ Owner: Omer. Architect/reviewer: Claude. Implementer: Codex.
 Read docs/STATUS.md and docs/DECISIONS.md before starting any task.
 
 ## Workflow
-- Work only on the task file you were given (tasks/T-NNN-*.md). Stay inside its scope.
+- Work only on the task file you were given (docs/process/tasks/T-NNN-*.md). Stay inside its scope.
 - Branch: the name in the task header. One task = one branch = one pull request.
 - Before opening the PR, run: npm run lint && npm run typecheck && npm test. All must pass.
 - Fill in every section of .github/pull_request_template.md. Evidence means real command output (trimmed), not a description of it.
@@ -128,7 +128,7 @@ Bash, `set -euo pipefail`. Checks Node matches `.nvmrc` (prints a clear message 
 
 ### 7. `README.md`
 
-Replace with: one-paragraph project description, links to the docs above and to `tasks/README.md`, and "How to work on this repo" (three lines pointing to SETUP.md and AGENTS.md).
+Replace with: one-paragraph project description, links to the docs above and to `docs/process/tasks/README.md`, and "How to work on this repo" (three lines pointing to SETUP.md and AGENTS.md).
 
 ## Out of scope
 

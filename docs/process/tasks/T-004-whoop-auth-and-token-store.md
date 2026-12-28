@@ -10,7 +10,7 @@
 
 ## Goal
 
-Create the production Worker `whoop-chatgpt`. Let Omer link his WHOOP account once through WHOOP's official OAuth flow, and keep that link alive automatically. Tokens are stored encrypted in a Durable Object that serializes every refresh. No WHOOP data is returned to anyone in this task.
+Create the production Worker `<worker-name>`. Let Omer link his WHOOP account once through WHOOP's official OAuth flow, and keep that link alive automatically. Tokens are stored encrypted in a Durable Object that serializes every refresh. No WHOOP data is returned to anyone in this task.
 
 ## Background (verified against WHOOP docs, Dec 2026; re-check and cite in the PR)
 
@@ -26,8 +26,8 @@ Create the production Worker `whoop-chatgpt`. Let Omer link his WHOOP account on
 1. In the WHOOP Developer Dashboard (https://developer.whoop.com), create an app:
    - Name: `Omer ChatGPT link (personal)`
    - Scopes: all six read scopes above, plus offline if it is listed separately.
-   - Redirect URL: `https://whoop-chatgpt.whoop-chatgpt-ping-mcp-spike.workers.dev/whoop/callback`
-   - Privacy policy URL: `https://whoop-chatgpt.whoop-chatgpt-ping-mcp-spike.workers.dev/privacy` (this task creates that page).
+   - Redirect URL: `https://<worker-host>/whoop/callback`
+   - Privacy policy URL: `https://<worker-host>/privacy` (this task creates that page).
    - Webhook URL: leave empty.
    - Save the Client ID and Client Secret in your password manager. Do not paste them anywhere else.
 
@@ -35,7 +35,7 @@ Secrets are set later, when Codex stops after the first deploy (see "OWNER steps
 
 ## Scope
 
-1. **New Worker** in `apps/worker/` (TypeScript, its own `wrangler.jsonc`), name `whoop-chatgpt`, on `workers.dev`. Include it in root lint, typecheck, test and format.
+1. **New Worker** in `apps/worker/` (TypeScript, its own `wrangler.jsonc`), name `<worker-name>`, on `workers.dev`. Include it in root lint, typecheck, test and format.
 2. **Durable Object `TokenStore`** (SQLite-backed; allowed on the Workers free plan). It is a single instance (`idFromName("owner")`) and holds:
    - `owner_whoop_user_id`: set on the first successful link, and never changed except through the reset in item 7.
    - `access_token`, `refresh_token`, `expires_at`, `scope`, `linked_at`, `last_refresh_at`, `last_refresh_status`.
@@ -63,17 +63,17 @@ Secrets are set later, when Codex stops after the first deploy (see "OWNER steps
 ## OWNER steps after deploy (Codex stops and asks for them)
 
 1. Set the Worker secrets in a terminal. Each `secret put` command prompts for the value; paste it there, never into a chat:
-   - `npx wrangler secret put WHOOP_CLIENT_ID --name whoop-chatgpt`
-   - `npx wrangler secret put WHOOP_CLIENT_SECRET --name whoop-chatgpt`
-   - `openssl rand -base64 32 | npx wrangler secret put TOKEN_ENC_KEY --name whoop-chatgpt` (the value is never shown; rotating it means re-linking WHOOP)
-   - Run `openssl rand -hex 16` and save the output in your password manager as **WHOOP setup code**, then run `npx wrangler secret put SETUP_CODE --name whoop-chatgpt` and paste it.
-   - Run `openssl rand -hex 24` and save it in your password manager as **WHOOP admin token**, then run `npx wrangler secret put ADMIN_TOKEN --name whoop-chatgpt` and paste it. Also store it in the macOS Keychain so Codex can use it without seeing it: `security add-generic-password -s whoop-chatgpt-admin -a omer -w` (it prompts for the value).
-2. Open `https://whoop-chatgpt.whoop-chatgpt-ping-mcp-spike.workers.dev/whoop/connect?code=<WHOOP setup code from your password manager>` in your browser. Sign in to WHOOP, approve, and confirm the page says "WHOOP linked". Then tell Codex "secrets set and linked".
+   - `npx wrangler secret put WHOOP_CLIENT_ID --name "<worker-name>"`
+   - `npx wrangler secret put WHOOP_CLIENT_SECRET --name "<worker-name>"`
+   - `openssl rand -base64 32 | npx wrangler secret put TOKEN_ENC_KEY --name "<worker-name>"` (the value is never shown; rotating it means re-linking WHOOP)
+   - Run `openssl rand -hex 16` and save the output in your password manager as **WHOOP setup code**, then run `npx wrangler secret put SETUP_CODE --name "<worker-name>"` and paste it.
+   - Run `openssl rand -hex 24` and save it in your password manager as **WHOOP admin token**, then run `npx wrangler secret put ADMIN_TOKEN --name "<worker-name>"` and paste it. Also store it in the macOS Keychain so Codex can use it without seeing it: `security add-generic-password -s "<keychain-service>" -a "<keychain-account>" -w` (it prompts for the value).
+2. Open `https://<worker-host>/whoop/connect?code=<WHOOP setup code from your password manager>` in your browser. Sign in to WHOOP, approve, and confirm the page says "WHOOP linked". Then tell Codex "secrets set and linked".
 
 ## Verification Codex runs after the OWNER link
 
 Use the token from the Keychain without printing it:
-`curl -s -H "Authorization: Bearer $(security find-generic-password -s whoop-chatgpt-admin -w)" https://whoop-chatgpt.whoop-chatgpt-ping-mcp-spike.workers.dev/admin/status`
+`security find-generic-password -s "<keychain-service>" -a "<keychain-account>" -w | sed 's/^/Authorization: Bearer /' | curl -fsS -H @- "https://<worker-host>/admin/status"`
 Then `POST /admin/refresh` twice, about 10 seconds apart, and `GET /admin/status` again.
 
 ## Out of scope

@@ -1,12 +1,12 @@
-# Codex task files
+# Task briefs
 
-Every change to this repository starts as a task file here, written by Claude (architect) and approved by Omer (owner) by merging it.
+These six briefs record the original work on the connector. The [ping checklist](../GATE-0-CHECKLIST.md) covers the temporary server. The examples use placeholders for deployment details. For current instructions, see [local setup](../../SETUP.md) and the [runbook](../../RUNBOOK.md).
 
-## How to run a task
+## Original task workflow
 
 1. Start a **new Codex chat** for every task. Open this repository folder in Codex (app or CLI), on an up-to-date `main`.
 2. Select the model and reasoning effort named in the task's header.
-3. Send Codex one line: `Execute tasks/<file>.md and follow AGENTS.md.`
+3. Send Codex one line: `Execute docs/process/tasks/<file>.md and follow AGENTS.md.`
 4. Codex works on the branch named in the task, opens a pull request, and fills in the PR template.
 5. Claude reviews the PR and posts a verdict: APPROVE, CHANGES or REJECT. Omer merges only on APPROVE.
 

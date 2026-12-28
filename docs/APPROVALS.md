@@ -1,6 +1,6 @@
 # Verification record
 
-The WHOOP link, data client and MCP server passed their checks. The earlier Mac test called only `ping` on a temporary server. The [next checks](STATUS.md#next-checks) cover the full connector in ChatGPT.
+The WHOOP link, data client and MCP server passed their checks. The earlier [Mac test](process/GATE-0-CHECKLIST.md) called only `ping` on a temporary server. The [next checks](STATUS.md#next-checks) cover the full connector in ChatGPT.
 
 | Check                               | Result | Date (UTC) | Evidence                                                                                                                                                                                                              |
 | ----------------------------------- | ------ | ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
