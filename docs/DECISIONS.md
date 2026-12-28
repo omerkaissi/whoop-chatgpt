@@ -24,9 +24,13 @@
 ## D-004 — Data storage
 
 - **Context:** WHOOP measurements should not be retained by this project.
-- **Decision:** Query WHOOP on demand; use no database. Store only encrypted OAuth tokens in a Durable Object.
+- **Decision:** Fetch measurements from WHOOP on demand. Keep the credentials and sign-in state needed to maintain the connection. Discard measurements and tool results after each request.
 - **Date:** 2026-12-15
 - **Approved by:** Omer
+
+The [Durable Object](../apps/worker/src/token-store.ts) encrypts the WHOOP access and refresh tokens before saving them in SQLite. It also stores the owner's WHOOP user ID, permissions, token expiry and refresh status. Pending sign-in requests are valid for ten minutes.
+
+The [OAuth provider](../apps/worker/src/mcp/oauth.ts) uses Cloudflare's key-value store (`OAUTH_KV`) for ChatGPT consent, authorization codes, grants and token validation. WHOOP tokens and the owner's WHOOP user ID stay out of KV. A random identifier ties each grant to the current WHOOP link. Removing that identifier from the Durable Object invalidates existing grants, as described in [D-008](#d-008--owner-only-mcp-access).
 
 ## D-005 — Webhooks
 
