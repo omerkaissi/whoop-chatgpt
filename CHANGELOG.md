@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-28 Training questions and workout data
+
+The README gives three examples from endurance training and explains how the connector matches sleep to recovery.
+
 ## 2026-12-27 Local setup and project status
 
 [Setup](docs/SETUP.md) starts with the sample demo, and the [runbook](docs/RUNBOOK.md) uses placeholders for deployment details. The [status page](docs/STATUS.md) separates completed server work from the open ChatGPT checks and links to the archived task briefs.

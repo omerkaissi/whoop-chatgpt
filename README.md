@@ -97,4 +97,8 @@ A **token** is a code the connector sends to WHOOP to show it has permission to 
 
 ## How this was built
 
-<!-- Omer writes this in his own words before merging -->
+I set the goal and the rules, linked my WHOOP account and signed off on each stage before moving to the next. I planned it with Claude and used Codex for most of the code.
+
+The part worth looking at is how it matches sleep to recovery. A night of sleep starts on one date and counts toward the next day's recovery, so searching by date alone misses it. The connector matches them by WHOOP's cycle ID instead.
+
+The three rules: it can only read, it only works with my account, and it never stores my health data.
