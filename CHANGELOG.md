@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-28 WHOOP app comparison
+
+I [checked daily summaries, workouts, sleep and body data](docs/STATUS.md#comparison-with-the-whoop-app) in ChatGPT on the web, Mac and iPhone. The results matched my WHOOP app on all three clients.
+
 ## 2026-12-28 Storage and ChatGPT client checks
 
 The README explains which sign-in details the connector stores and how I used Claude and Codex. ChatGPT returned the same six resource types on the web, Mac and iPhone using the live connector.
