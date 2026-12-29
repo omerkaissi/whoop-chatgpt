@@ -20,6 +20,6 @@ Each requirement is testable during implementation and review.
 5. **R-05 — Read only:** The integration has no WHOOP write paths.
 6. **R-06 — Single user:** Only Omer's WHOOP account can use the server.
 7. **R-07 — No health-data database:** The connector fetches measurements on demand and never saves measurements or tool results. It stores encrypted WHOOP access and refresh tokens, the owner ID, link metadata, temporary sign-in state and ChatGPT authorization grants as described in [D-004](DECISIONS.md#d-004--data-storage).
-8. **R-08 — Privacy:** No secrets appear in chat, the repository, or logs. No real WHOOP measurements appear in the repository or are sent to Claude.
+8. **R-08 — Privacy:** No secrets appear in chat, the repository, or logs. No real WHOOP measurements appear in the repository or are shared with development tools.
 9. **R-09 — Owner approval:** Omer approves before the project spends money, grants account access, exposes a public endpoint, or shares data with a new service.
 10. **R-10 — Portability:** The project can be resumed from any computer using only the repository, password manager, and cloud accounts.

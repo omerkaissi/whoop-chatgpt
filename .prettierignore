@@ -4,5 +4,4 @@ dist/
 package-lock.json
 AGENTS.md
 .github/pull_request_template.md
-docs/process/tasks/
 .wrangler/

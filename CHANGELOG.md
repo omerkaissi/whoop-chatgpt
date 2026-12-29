@@ -1,12 +1,16 @@
 # Changelog
 
+## 2026-12-28 Project notes and client checks
+
+The [README](README.md#how-this-was-built) explains the privacy rules and how I checked the results against the WHOOP app on three clients. I removed the finished working notes and kept the [project rules](AGENTS.md) and [verification record](docs/APPROVALS.md).
+
 ## 2026-12-28 WHOOP app comparison
 
 I [checked daily summaries, workouts, sleep and body data](docs/STATUS.md#comparison-with-the-whoop-app) in ChatGPT on the web, Mac and iPhone. The results matched my WHOOP app on all three clients.
 
 ## 2026-12-28 Storage and ChatGPT client checks
 
-The README explains which sign-in details the connector stores and how I used Claude and Codex. ChatGPT returned the same six resource types on the web, Mac and iPhone using the live connector.
+The README explains which sign-in details the connector stores and how it was built. ChatGPT returned the same six resource types on the web, Mac and iPhone using the live connector.
 
 ## 2026-12-28 Training questions and workout data
 
@@ -14,7 +18,7 @@ The README gives three examples from endurance training and explains how the con
 
 ## 2026-12-27 Local setup and project status
 
-[Setup](docs/SETUP.md) starts with the sample demo, and the [runbook](docs/RUNBOOK.md) uses placeholders for deployment details. The [status page](docs/STATUS.md) separates completed server work from the open ChatGPT checks and links to the archived task briefs.
+[Setup](docs/SETUP.md) starts with the sample demo, and the [runbook](docs/RUNBOOK.md) uses placeholders for deployment details. The [status page](docs/STATUS.md) tracks the server and ChatGPT client checks.
 
 ## 2026-12-27 How the connector answers a question
 

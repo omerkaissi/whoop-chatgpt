@@ -93,12 +93,14 @@ A **token** is a code the connector sends to WHOOP to show it has permission to 
 - [Requirements](docs/REQUIREMENTS.md) and [Architecture](docs/ARCHITECTURE.md): what it does and how
 - [Decisions](docs/DECISIONS.md) and [Approvals](docs/APPROVALS.md): what was chosen and signed off
 - [Setup](docs/SETUP.md) and [Runbook](docs/RUNBOOK.md): getting a machine ready and keeping it running
-- [AGENTS.md](AGENTS.md): rules for anyone (human or AI) working on the code
+- [AGENTS.md](AGENTS.md): rules for working on the code.
 
 ## How this was built
 
-I started with the questions I wanted to ask about my training. I decided the connector could only read from my account and had to discard the measurements after answering each question.
+I started with the questions I wanted to ask about my training. Then I set three rules: the connector can only read, it only works with my account, and it drops the measurements after answering.
 
 A test I cared about was a night that crossed midnight. Searching by start date alone missed the sleep that went with the next day's recovery. Matching the two records by WHOOP's cycle ID kept them together.
 
-I used Claude to help plan the architecture and review changes, and Codex to write most of the code. I linked my WHOOP account and decided when each stage was ready to move forward.
+Before calling it done, I ran the tools in ChatGPT on the web, my Mac and my iPhone and compared the results with the WHOOP app.
+
+I used Claude to help plan and review the design, and Codex to help write and test the code. I set the requirements, linked the account and decided when each stage was ready.

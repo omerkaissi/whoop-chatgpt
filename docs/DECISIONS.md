@@ -3,7 +3,7 @@
 ## D-001 — Project roles
 
 - **Context:** The project needs clear ownership for architecture, implementation, and approval.
-- **Decision:** Omer defined the training questions, privacy requirements and checks for the connector. He used Claude for architecture planning and code review, and Codex for most of the implementation. Omer made the final decisions and handled account access. The repository was the only channel for passing work between the tools.
+- **Decision:** Omer set the training questions, privacy rules and checks, handled account access and made the final decisions. Claude helped with planning and review, and Codex helped with implementation.
 - **Date:** 2026-12-15
 - **Approved by:** Omer
 
