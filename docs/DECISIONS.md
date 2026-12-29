@@ -3,7 +3,7 @@
 ## D-001 — Project roles
 
 - **Context:** The project needs clear ownership for architecture, implementation, and approval.
-- **Decision:** Omer set the training questions, privacy rules and checks, handled account access and made the final decisions. Claude helped with planning and review, and Codex helped with implementation.
+- **Decision:** Omer set the training questions, privacy rules and checks, handled account access and made the final decisions. Claude helped with planning and review, and Claude Code helped with implementation.
 - **Date:** 2026-12-15
 - **Approved by:** Omer
 

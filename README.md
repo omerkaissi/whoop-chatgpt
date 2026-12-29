@@ -103,4 +103,4 @@ A test I cared about was a night that crossed midnight. Searching by start date 
 
 Before calling it done, I ran the tools in ChatGPT on the web, my Mac and my iPhone and compared the results with the WHOOP app.
 
-I used Claude to help plan and review the design, and Codex to help write and test the code. I set the requirements, linked the account and decided when each stage was ready.
+I used Claude to help plan and review the design, and Claude Code to help write and test the code. I set the requirements, linked the account and decided when each stage was ready.
