@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-28 Storage and ChatGPT client checks
+
+The README explains which sign-in details the connector stores and how I used Claude and Codex. The verification record separates the live web check from the other client tests.
+
 ## 2026-12-28 Training questions and workout data
 
 The README gives three examples from endurance training and explains how the connector matches sleep to recovery.
