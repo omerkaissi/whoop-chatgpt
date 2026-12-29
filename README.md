@@ -34,11 +34,17 @@ Run `npm test` for the full test suite.
 
 ## Why I built this
 
-I'm training for marathons and Ironman races. That means long weeks of swimming, cycling and running with fatigue stacking up across all three, and the hard part usually isn't doing the sessions. It's knowing when to push and when to back off. A good coach helps with that, but a coach only knows what you remember to tell them.
+WHOOP already has an AI coach in its app. I wanted one I could shape around my own training, using whichever frontier model I choose.
 
-My WHOOP already records my sleep, recovery, strain and every workout. ChatGPT is good at reasoning about training. I wanted the two connected, so I could ask things like "how did my sleep hold up during my last big build week?" or "am I recovered enough for a long ride tomorrow?" and get an answer based on my own numbers instead of generic advice.
+I'm training for marathons and Ironman races, so I'm swimming, cycling and running in the same week and the fatigue piles up. Doing the sessions isn't the hard part. Knowing when to push and when to back off is.
 
-So instead of hiring a coach, I built one that already knows my history.
+In ChatGPT I can give it the rest of the picture: my race date, my goal time, the plan I'm on and how my legs feel. With my WHOOP data in the same conversation, I can ask for things like:
+
+- "Build my next four weeks around how I've actually been recovering."
+- "Compare my easy runs this month. Is my pace improving at the same heart rate?"
+- "I have intervals tomorrow and slept badly. Do I push, swap or rest?"
+
+WHOOP gives the connector distance, time and heart rate zones for each run, so ChatGPT can work out average pace. It doesn't get mile splits.
 
 ## What ChatGPT can see
 
@@ -91,4 +97,8 @@ A **token** is a code the connector sends to WHOOP to show it has permission to 
 
 ## How this was built
 
-<!-- Omer writes this in his own words before merging -->
+I set the goal and the rules, linked my WHOOP account and signed off on each stage before moving to the next. I planned it with Claude and used Codex for most of the code.
+
+The part worth looking at is how it matches sleep to recovery. A night of sleep starts on one date and counts toward the next day's recovery, so searching by date alone misses it. The connector matches them by WHOOP's cycle ID instead.
+
+The three rules: it can only read, it only works with my account, and it never stores my health data.
