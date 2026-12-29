@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-28 Storage and ChatGPT client checks
+
+The README explains which sign-in details the connector stores and how I used Claude and Codex. ChatGPT returned the same six resource types on the web, Mac and iPhone using the live connector.
+
 ## 2026-12-28 Training questions and workout data
 
 The README gives three examples from endurance training and explains how the connector matches sleep to recovery.

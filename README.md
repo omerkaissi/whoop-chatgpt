@@ -64,11 +64,11 @@ ChatGPT  →  Cloudflare Worker (MCP server)  →  WHOOP API v2
           Durable Object (encrypted tokens)
 ```
 
-- **ChatGPT** talks to the server through MCP, the standard way ChatGPT connects to outside tools. My [next step](docs/STATUS.md) is to connect the server in ChatGPT and test it there.
+- **ChatGPT** talks to the server through MCP, the standard way ChatGPT connects to outside tools. The [live coverage check](docs/STATUS.md#chatgpt-client-checks) worked on the web and in the Mac and iPhone apps.
 - **Cloudflare Worker.** One small TypeScript service running in Cloudflare's cloud, so nothing depends on a computer at home. It has two jobs: it's the MCP server that answers ChatGPT, and it's the sign-in server that decides who gets in.
 - **Sign-in.** ChatGPT connects through OAuth. When it does, I sign in with WHOOP, and the server only lets the connection through if that WHOOP account is the one it was set up for. It only accepts ChatGPT as a client, and access expires if it goes unused.
-- **Durable Object.** A small piece of private Cloudflare storage that holds the WHOOP sign-in token, encrypted. It also refreshes that token so the connection keeps working without me signing in again.
-- **WHOOP API v2.** WHOOP's official developer API, with read-only permissions. Data is fetched when ChatGPT asks a question, handed back for that answer, and never stored. There's no database.
+- **Durable Object.** This Cloudflare component stores encrypted WHOOP tokens and sign-in state in SQLite. It refreshes the tokens so I can stay connected. The [storage decision](docs/DECISIONS.md#d-004--data-storage) explains what the connector keeps.
+- **WHOOP API v2.** The connector reads measurements from WHOOP when I ask a question. It discards the measurements and tool results after each request.
 
 ## Limits
 
@@ -97,8 +97,8 @@ A **token** is a code the connector sends to WHOOP to show it has permission to 
 
 ## How this was built
 
-I set the goal and the rules, linked my WHOOP account and signed off on each stage before moving to the next. I planned it with Claude and used Codex for most of the code.
+I started with the questions I wanted to ask about my training. I decided the connector could only read from my account and had to discard the measurements after answering each question.
 
-The part worth looking at is how it matches sleep to recovery. A night of sleep starts on one date and counts toward the next day's recovery, so searching by date alone misses it. The connector matches them by WHOOP's cycle ID instead.
+A test I cared about was a night that crossed midnight. Searching by start date alone missed the sleep that went with the next day's recovery. Matching the two records by WHOOP's cycle ID kept them together.
 
-The three rules: it can only read, it only works with my account, and it never stores my health data.
+I used Claude to help plan the architecture and review changes, and Codex to write most of the code. I linked my WHOOP account and decided when each stage was ready to move forward.
