@@ -3,7 +3,7 @@
 ## D-001 — Project roles
 
 - **Context:** The project needs clear ownership for architecture, implementation, and approval.
-- **Decision:** Claude is architect and reviewer, Codex is implementer, and Omer is approver. The repository is the only Claude–Codex channel.
+- **Decision:** Omer defined the training questions, privacy requirements and checks for the connector. He used Claude for architecture planning and code review, and Codex for most of the implementation. Omer made the final decisions and handled account access. The repository was the only channel for passing work between the tools.
 - **Date:** 2026-12-15
 - **Approved by:** Omer
 

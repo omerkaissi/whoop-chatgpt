@@ -4,6 +4,8 @@ These six briefs record the original work on the connector. The [ping checklist]
 
 ## Original task workflow
 
+I set the scope and decided how to check each stage. I used Claude to plan and review the work, and Codex to implement it. The author and model fields in the original briefs identify the tools used for those tasks. The [project roles](../../DECISIONS.md#d-001--project-roles) describe how I made decisions.
+
 1. Start a **new Codex chat** for every task. Open this repository folder in Codex (app or CLI), on an up-to-date `main`.
 2. Select the model and reasoning effort named in the task's header.
 3. Send Codex one line: `Execute docs/process/tasks/<file>.md and follow AGENTS.md.`
