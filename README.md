@@ -64,7 +64,7 @@ ChatGPT  →  Cloudflare Worker (MCP server)  →  WHOOP API v2
           Durable Object (encrypted tokens)
 ```
 
-- **ChatGPT** talks to the server through MCP, the standard way ChatGPT connects to outside tools. In the [web check](docs/STATUS.md#chatgpt-client-checks), ChatGPT used the live connector to list the kinds of records WHOOP could return.
+- **ChatGPT** talks to the server through MCP, the standard way ChatGPT connects to outside tools. The [live coverage check](docs/STATUS.md#chatgpt-client-checks) worked on the web and in the Mac and iPhone apps.
 - **Cloudflare Worker.** One small TypeScript service running in Cloudflare's cloud, so nothing depends on a computer at home. It has two jobs: it's the MCP server that answers ChatGPT, and it's the sign-in server that decides who gets in.
 - **Sign-in.** ChatGPT connects through OAuth. When it does, I sign in with WHOOP, and the server only lets the connection through if that WHOOP account is the one it was set up for. It only accepts ChatGPT as a client, and access expires if it goes unused.
 - **Durable Object.** This Cloudflare component stores encrypted WHOOP tokens and sign-in state in SQLite. It refreshes the tokens so I can stay connected. The [storage decision](docs/DECISIONS.md#d-004--data-storage) explains what the connector keeps.

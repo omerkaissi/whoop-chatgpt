@@ -120,7 +120,7 @@ curl -fsS "$base/.well-known/oauth-authorization-server"
 curl -sS -X POST -D - -o /dev/null "$base/mcp"
 ```
 
-Check for the exact `/mcp` resource, S256, client ID metadata document (CIMD) support and HTTP 401 with a Bearer metadata challenge. The metadata should omit the registration endpoint. [Verify the link](#verify-the-link) separately. These server checks leave the [ChatGPT client checks](STATUS.md#next-checks) open.
+Check for the exact `/mcp` resource, S256, client ID metadata document (CIMD) support and HTTP 401 with a Bearer metadata challenge. The metadata should omit the registration endpoint. [Verify the link](#verify-the-link) separately. After a server change, [repeat the ChatGPT client checks](STATUS.md#repeat-the-check) separately.
 
 ### Revoke ChatGPT access
 
