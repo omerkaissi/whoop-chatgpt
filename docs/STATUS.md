@@ -38,4 +38,4 @@ In a new text chat, select **WHOOP API**. The account owner handles any sign-in 
 
 Check the tool activity as well as the answer. Record the client, date, whether it reused a connection or asked for sign-in, and whether the tool ran. If the plugin is missing, record it as unavailable on that client. Keep account details, screenshots and measurements out of the repository.
 
-See the [task briefs](process/tasks/README.md) for the original scope and the [verification record](APPROVALS.md) for the results.
+See the [requirements](REQUIREMENTS.md) for the project scope and the [verification record](APPROVALS.md) for the results.

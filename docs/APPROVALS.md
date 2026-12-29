@@ -1,6 +1,6 @@
 # Verification record
 
-The WHOOP link, data client and MCP server passed their checks. The [client record](STATUS.md#chatgpt-client-checks) covers the live connector on web, Mac and iPhone. The [original Mac test](process/GATE-0-CHECKLIST.md) used a temporary server.
+The WHOOP link, data client and MCP server passed their checks. The [client record](STATUS.md#chatgpt-client-checks) covers the live connector on web, Mac and iPhone. The original Mac test used a temporary server.
 
 | Check                               | Result | Date (UTC) | Evidence                                                                                                                                                                                                              |
 | ----------------------------------- | ------ | ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
